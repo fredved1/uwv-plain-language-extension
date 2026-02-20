@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UWV Test Pagina - Voor Extension Testing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .header {
+            background: #003d82;
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .section {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .note {
+            background: #e7f3ff;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .url-bar {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="url-bar">
+        📍 Test URL: file:///uwv-test-page.html (Extensie werkt alleen op uwv.nl)
+    </div>
+
+    <div class="header">
+        <h1>🏛️ UWV - Uitkering Werknemers Verzekeringen</h1>
+        <p>Test pagina voor Plain Language Helper extensie</p>
+    </div>
+
+    <div class="note">
+        <strong>⚠️ Let op:</strong> Deze test pagina werkt niet met de extensie omdat het een lokaal bestand is. 
+        De extensie werkt alleen op echte <code>uwv.nl</code> websites voor veiligheid.
+        <br><br>
+        <strong>Test op:</strong> <a href="https://www.uwv.nl/werklozen/">https://www.uwv.nl/werklozen/</a>
+    </div>
+
+    <div class="section">
+        <h2>📋 Werkloosheid & WW-uitkering</h2>
+        <p>
+            Als je werkloos wordt, heb je mogelijk recht op een <span class="highlight">ww-uitkering</span>. 
+            Deze <span class="highlight">inkomstenverzekering</span> helpt je financieel tijdens het zoeken naar nieuw werk. 
+            Je moet je binnen één week na je ontslag melden voor de uitkering.
+        </p>
+        <p>
+            De hoogte van je uitkering is gebaseerd op je <span class="highlight">dagloon</span> en wordt berekend 
+            met een specifiek <span class="highlight">uitkeringspercentage</span>. In mei krijg je ook automatisch 
+            <span class="highlight">vakantiegeld</span> uitbetaald.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>🏥 Ziekte & Arbeidsongeschiktheid</h2>
+        <p>
+            Ben je ziek en kun je niet werken? Dan valt je onder de <span class="highlight">ziektewet</span>. 
+            Na twee jaar ziekte beoordeelt UWV je <span class="highlight">arbeidsgeschiktheid</span> via 
+            een <span class="highlight">arbeidsgeschiktheidsonderzoek</span>.
+        </p>
+        <p>
+            Afhankelijk van je <span class="highlight">functionele mogelijkheden</span> kom je mogelijk in 
+            aanmerking voor een <span class="highlight">wia-uitkering</span>. Mensen met een oude 
+            <span class="highlight">wao-uitkering</span> vallen ook onder dit systeem.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>🤝 Participatie & Bijstand</h2>
+        <p>
+            De <span class="highlight">participatiewet</span> regelt hulp bij het vinden van werk. 
+            Als laatste vangnet bestaat er een <span class="highlight">bijstandsuitkering</span> via je gemeente.
+        </p>
+        <p>
+            Tijdens een <span class="highlight">reïntegratie</span>traject leer je nieuwe vaardigheden. 
+            Je hebt een <span class="highlight">sollicitatieplicht</span> en moet <span class="highlight">passende arbeid</span> 
+            accepteren. Soms moet je een <span class="highlight">tegenprestatie</span> leveren.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>⚖️ Procedures & Rechten</h2>
+        <p>
+            Niet eens met een UWV-beslissing? Dan kun je een <span class="highlight">bezwaarschrift</span> indienen. 
+            De <span class="highlight">beschikking</span> die je ontvangt bevat alle details over je rechten.
+        </p>
+        <p>
+            UWV kan een <span class="highlight">controle-onderzoek</span> doen en eventueel een 
+            <span class="highlight">maatregel</span> opleggen bij het niet naleven van verplichtingen. 
+            Bij fraude kan <span class="highlight">terugvordering</span> plaatsvinden.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>📊 Termen & Voorwaarden</h2>
+        <p>
+            Je <span class="highlight">uitkeringsperiode</span> hangt af van je <span class="highlight">opbouwperiode</span>. 
+            UWV kijkt naar de <span class="highlight">referteperiode</span> om je recht te bepalen. 
+            Soms is er een <span class="highlight">wachttijd</span> voordat je uitkering start.
+        </p>
+        <p>
+            Je <span class="highlight">arbeidsmarktperspectief</span> en <span class="highlight">individuele inzetbaarheid</span> 
+            bepalen welke hulp je krijgt. Jongeren krijgen uitkering op basis van het 
+            <span class="highlight">minimum jeugdloon</span>.
+        </p>
+    </div>
+
+    <div class="note">
+        <h3>🧪 Hoe te testen:</h3>
+        <ol>
+            <li><strong>Installeer extensie</strong> volgens INSTALL.md</li>
+            <li><strong>Ga naar echte UWV website:</strong> 
+                <a href="https://www.uwv.nl/werklozen/ww-aanvragen/" target="_blank">uwv.nl/werklozen/ww-aanvragen/</a>
+            </li>
+            <li><strong>Kijk of jargon gemarkeerd wordt</strong> (gele highlight)</li>
+            <li><strong>Klik op gemarkeerde woorden</strong> voor tooltips</li>
+            <li><strong>Test de helper button</strong> (rechts onderaan)</li>
+            <li><strong>Open extension popup</strong> (blauw icoon in toolbar)</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>✅ Checklist Success</h2>
+        <p><strong>Extension werkt als je ziet:</strong></p>
+        <ul>
+            <li>🟡 <strong>Geel gemarkeerde woorden</strong> op UWV.nl pagina's</li>
+            <li>💬 <strong>Popup tooltips</strong> bij klikken op gemarkeerde woorden</li>
+            <li>🔍 <strong>"UWV Helper" button</strong> rechts onderaan scherm</li>
+            <li>📊 <strong>Statistieken in popup</strong> (klik op extensie icoon)</li>
+            <li>📝 <strong>Console log:</strong> "🚀 UWV Plain Language Helper geactiveerd"</li>
+        </ul>
+    </div>
+
+    <script>
+        // Simulate UWV domain for local testing (doesn't work due to security)
+        console.log('📍 Test page loaded - Remember: Extension only works on uwv.nl!');
+        console.log('🔗 Test on: https://www.uwv.nl/werklozen/');
+        
+        // Add some interaction for demo
+        document.querySelectorAll('.highlight').forEach(el => {
+            el.addEventListener('click', function() {
+                alert('👆 Je klikte op: "' + this.textContent + '"\n\nOp echte UWV.nl zou hier een tooltip verschijnen!');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "UWV Plain Language Helper",
+  "version": "1.0.0",
+  "description": "Vertaalt UWV jargon naar begrijpelijke taal met concrete vervolgstappen",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.uwv.nl/*",
+    "https://uwv.nl/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.uwv.nl/*",
+        "https://uwv.nl/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "UWV Helper"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["*.png", "*.css"],
+      "matches": ["https://www.uwv.nl/*", "https://uwv.nl/*"]
+    }
+  ]
+}
