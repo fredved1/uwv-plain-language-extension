@@ -1,15 +1,19 @@
 {
   "manifest_version": 3,
-  "name": "UWV Plain Language Helper",
-  "version": "1.0.0",
-  "description": "Vertaalt UWV jargon naar begrijpelijke taal met concrete vervolgstappen",
+  "name": "UWV Helper AI",
+  "version": "2.0.0",
+  "description": "AI-assistent die UWV-jargon vertaalt en persoonlijk advies geeft via Gemini",
   "permissions": [
     "activeTab",
-    "storage"
+    "storage",
+    "contextMenus",
+    "scripting",
+    "tabs"
   ],
   "host_permissions": [
     "https://www.uwv.nl/*",
-    "https://uwv.nl/*"
+    "https://uwv.nl/*",
+    "https://generativelanguage.googleapis.com/*"
   ],
   "content_scripts": [
     {
@@ -23,7 +27,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "UWV Helper"
+    "default_title": "UWV Helper AI"
   },
   "background": {
     "service_worker": "background.js"

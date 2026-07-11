@@ -1,654 +1,455 @@
-// UWV Plain Language Helper - Content Script
-console.log('🚀 UWV Plain Language Helper geactiveerd');
+// UWV Helper AI - Content Script
+console.log('🏛️ UWV Helper AI geactiveerd');
 
-// UWV jargon dictionary met vertalingen - UITGEBREID
+// ── Dictionary ────────────────────────────────────────
 const UWV_JARGON = {
-  // Werkloosheid
   'inkomstenverzekering': {
     simple: 'geld dat je krijgt als je werkloos bent',
-    action: 'Aanvragen binnen 1 week na ontslag bij je gemeente'
+    action: 'Aanvragen binnen 1 week na ontslag via Mijn UWV'
   },
   'ww-uitkering': {
-    simple: 'werkloosheidsgeld', 
-    action: 'Meld je binnen 1 week werkloos op UWV.nl'
+    simple: 'werkloosheidsgeld van UWV',
+    action: 'Meld je binnen 1 week werkloos op uwv.nl'
   },
   'wachtgeld': {
     simple: 'uitkering voor ambtenaren die werkloos worden',
-    action: 'Automatisch via je werkgever, geen aanvraag nodig'
+    action: 'Wordt automatisch via je werkgever geregeld'
   },
   'bovenwettelijke uitkering': {
     simple: 'extra geld bovenop WW van je werkgever',
     action: 'Check je arbeidscontract of cao-regeling'
   },
-
-  // Bijstand & Participatie
   'participatiewet': {
     simple: 'wet die bepaalt wie hulp krijgt bij werk zoeken',
-    action: 'Ga naar je gemeente voor intake gesprek'
+    action: 'Ga naar je gemeente voor een intakegesprek'
   },
   'bijstandsuitkering': {
-    simple: 'geld van gemeente als laatste vangnet',
+    simple: 'geld van de gemeente als laatste vangnet',
     action: 'Aanvragen bij gemeente na afwijzing WW'
   },
   'sociale recherche': {
     simple: 'gemeente controleert of je geen fraude pleegt',
-    action: 'Bewaar alle bonnetjes en documenten'
+    action: 'Bewaar alle bonnen en documenten'
   },
   'tegenprestatie': {
-    simple: 'werk dat je moet doen voor je uitkering',
-    action: 'Verplicht meedoen, anders korting uitkering'
+    simple: 'vrijwilligerswerk doen in ruil voor je uitkering',
+    action: 'Verplicht meedoen, anders korting op uitkering'
   },
-
-  // Ziekte & Arbeidsongeschiktheid  
   'arbeidsgeschiktheid': {
-    simple: 'of je nog kunt werken met je ziekte/beperking',
-    action: 'UWV bepaalt dit via medisch onderzoek'
+    simple: 'of je nog kunt werken met je ziekte of beperking',
+    action: 'UWV bepaalt dit via een medisch onderzoek'
   },
   'wia-uitkering': {
     simple: 'geld als je niet meer volledig kunt werken door ziekte',
     action: 'Aanvragen bij UWV na 2 jaar ziektewet'
   },
   'ziektewet': {
-    simple: 'je loon doorbetaling als je ziek bent (eerste 2 jaar)',
-    action: 'Je werkgever betaalt dit, niet UWV'
-  },
-  'wao-uitkering': {
-    simple: 'oude regeling voor arbeidsongeschikten (voor 2006)',
-    action: 'Wordt automatisch omgezet naar WIA'
+    simple: 'loondoorbetaling als je ziek bent (eerste 2 jaar)',
+    action: 'Je werkgever betaalt dit — niet UWV'
   },
   'arbeidsgeschiktheidsonderzoek': {
     simple: 'medische keuring of je nog kunt werken',
     action: 'Verplicht meewerken, anders geen uitkering'
   },
   'functionele mogelijkheden': {
-    simple: 'wat je nog wel kunt doen met je beperking',
-    action: 'UWV bepaalt dit, belangrijk voor uitkering'
+    simple: 'wat je nog wél kunt doen met je beperking',
+    action: 'UWV stelt dit vast — het bepaalt je uitkering'
   },
-
-  // Werk & Solliciteren
   'reïntegratie': {
-    simple: 'hulp om weer aan het werk te komen',
+    simple: 'begeleiding om weer aan het werk te komen',
     action: 'Verplichte trajecten via UWV of gemeente'
   },
   'sollicitatieplicht': {
-    simple: 'je moet actief naar werk zoeken',
-    action: 'Bewijs dat je solliciteert, anders geen uitkering'
+    simple: 'je bent verplicht actief naar werk te zoeken',
+    action: 'Bewijs je sollicitaties — anders geen uitkering'
   },
   'passende arbeid': {
-    simple: 'werk dat bij je opleiding en ervaring past',
-    action: 'Na 6 maanden ook lager niveau accepteren'
+    simple: 'werk dat past bij je opleiding en ervaring',
+    action: 'Na 6 maanden ook lager werk accepteren'
   },
   'arbeidsmarktperspectief': {
     simple: 'hoe groot de kans is dat je werk vindt',
-    action: 'UWV bepaalt dit voor je regio en beroep'
+    action: 'UWV bepaalt dit voor jouw regio en beroep'
   },
   'individuele inzetbaarheid': {
     simple: 'hoe goed jouw kansen zijn op de arbeidsmarkt',
-    action: 'Bepaalt welke hulp je krijgt'
+    action: 'Bepaalt welke hulp je van UWV krijgt'
   },
-
-  // Procedures & Regelgeving
   'bezwaarschrift': {
-    simple: 'officiële klacht tegen UWV beslissing',
-    action: 'Indienen binnen 6 weken na besluit'
+    simple: 'officiële klacht tegen een beslissing van UWV',
+    action: 'Indienen binnen 6 weken na het besluit'
   },
   'beroepschrift': {
-    simple: 'naar rechter als bezwaar wordt afgewezen',
+    simple: 'naar de rechter als je bezwaar wordt afgewezen',
     action: 'Indienen binnen 6 weken na bezwaarbeslissing'
   },
   'beschikking': {
     simple: 'officieel besluit van UWV over je aanvraag',
-    action: 'Goed lezen - hier staan je rechten en plichten'
+    action: 'Goed lezen — hier staan je rechten en plichten'
   },
   'herziening': {
     simple: 'UWV kijkt opnieuw naar je situatie',
     action: 'Kan leiden tot meer of minder uitkering'
   },
   'inkomensverklaring': {
-    simple: 'formulier over je inkomsten',
-    action: 'Eerlijk invullen, UWV controleert dit'
+    simple: 'formulier met je inkomsten voor UWV',
+    action: 'Eerlijk invullen — UWV controleert dit'
   },
-
-  // Termijnen & Periodes
   'uitkeringsperiode': {
-    simple: 'hoe lang je uitkering krijgt',
+    simple: 'hoe lang je een uitkering ontvangt',
     action: 'Afhankelijk van je arbeidsverleden'
   },
   'wachttijd': {
     simple: 'periode zonder uitkering aan het begin',
-    action: 'Meestal bij ontslag op eigen verzoek'
+    action: 'Komt voor bij ontslag op eigen verzoek'
   },
   'opbouwperiode': {
-    simple: 'tijd dat je gewerkt hebt voor uitkeringsrecht',
-    action: 'Minimaal 26 weken in laatste 36 weken'
+    simple: 'periode dat je hebt gewerkt voor uitkeringsrecht',
+    action: 'Minimaal 26 weken in de laatste 36 weken'
   },
   'referteperiode': {
-    simple: 'periode waar UWV naar kijkt voor je recht',
-    action: 'Meestal laatste 36 weken voor aanvraag'
+    simple: 'periode waar UWV naar kijkt voor je aanvraag',
+    action: 'Meestal de laatste 36 weken voor aanvraag'
   },
-
-  // Bedragen & Berekening
   'dagloon': {
     simple: 'je gemiddelde loon per dag',
-    action: 'Basis voor berekening uitkering'
+    action: 'Basis voor berekening van je uitkering'
   },
   'uitkeringspercentage': {
     simple: 'hoeveel procent van je loon je krijgt',
     action: '75% eerste 2 maanden, daarna 70%'
   },
-  'minimum jeugdloon': {
-    simple: 'laagste loon voor jongeren onder 23',
-    action: 'Bepaalt hoogte van je uitkering'
-  },
-  'vakantiegeld': {
-    simple: 'extra geld in mei (8% van uitkering)',
-    action: 'Krijg je automatisch, geen aanvraag'
-  },
-
-  // Sancties & Verplichtingen
   'maatregel': {
-    simple: 'straf in vorm van korting op uitkering',
-    action: 'Voorkomen door afspraken na te komen'
+    simple: 'straf: korting op je uitkering',
+    action: 'Voorkom dit door alle afspraken na te komen'
   },
   'opschorting': {
-    simple: 'uitkering wordt tijdelijk stopgezet',
-    action: 'Meestal tot je weer meewerkt'
+    simple: 'je uitkering wordt tijdelijk stopgezet',
+    action: 'Herstel samenwerking om uitkering te hervatten'
   },
   'terugvordering': {
     simple: 'je moet geld terugbetalen aan UWV',
-    action: 'Komt door fout in aangifte of fraude'
+    action: 'Vraag een betalingsregeling als je het niet kunt'
   },
   'controle-onderzoek': {
     simple: 'UWV checkt of je nog recht hebt op uitkering',
-    action: 'Eerlijk meewerken, documenten aanleveren'
+    action: 'Eerlijk meewerken en documenten aanleveren'
   }
 };
 
-// Detecteer jargon in tekst
-function detectJargon(text) {
-  const found = [];
-  const lowerText = text.toLowerCase();
-  
-  Object.keys(UWV_JARGON).forEach(term => {
-    if (lowerText.includes(term)) {
-      found.push({
-        term: term,
-        translation: UWV_JARGON[term]
-      });
-    }
-  });
-  
-  return found;
-}
-
-// Maak tooltip voor jargon
-function createTooltip(term, translation) {
-  const tooltip = document.createElement('div');
-  tooltip.className = 'uwv-tooltip';
-  tooltip.innerHTML = `
-    <div class="uwv-tooltip-content">
-      <strong>"${term}"</strong> betekent:<br>
-      ${translation.simple}<br><br>
-      <em>💡 Wat nu? ${translation.action}</em>
-    </div>
-  `;
-  return tooltip;
-}
-
-// Highlight jargon op de pagina
+// ── Jargon highlighting ───────────────────────────────
 function highlightJargon() {
+  // Avoid re-highlighting
+  if (document.body.dataset.uwvHighlighted) return;
+  document.body.dataset.uwvHighlighted = '1';
+
   const walker = document.createTreeWalker(
     document.body,
     NodeFilter.SHOW_TEXT,
-    null,
-    false
+    {
+      acceptNode(node) {
+        const tag = node.parentNode?.tagName?.toUpperCase();
+        if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT'].includes(tag)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (node.parentNode?.closest?.('.uwv-panel, .uwv-tooltip-el')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    }
   );
 
-  const textNodes = [];
+  const nodes = [];
   let node;
-  while (node = walker.nextNode()) {
-    if (node.parentNode.tagName !== 'SCRIPT' && node.parentNode.tagName !== 'STYLE') {
-      textNodes.push(node);
-    }
-  }
+  while ((node = walker.nextNode())) nodes.push(node);
 
-  textNodes.forEach(textNode => {
+  nodes.forEach(textNode => {
     const text = textNode.textContent;
-    const jargonFound = detectJargon(text);
-    
-    if (jargonFound.length > 0) {
-      let newHTML = text;
-      
-      jargonFound.forEach(({term, translation}) => {
-        const regex = new RegExp(`\\b${term}\\b`, 'gi');
-        newHTML = newHTML.replace(regex, 
-          `<span class="uwv-jargon-highlight" data-term="${term}">${term}</span>`
-        );
-      });
-      
-      if (newHTML !== text) {
-        const wrapper = document.createElement('span');
-        wrapper.innerHTML = newHTML;
-        textNode.parentNode.replaceChild(wrapper, textNode);
-      }
+    const lower = text.toLowerCase();
+    const matches = Object.keys(UWV_JARGON).filter(t => lower.includes(t));
+    if (!matches.length) return;
+
+    let html = text;
+    matches.forEach(term => {
+      const re = new RegExp(`(${escapeRegex(term)})`, 'gi');
+      html = html.replace(re, `<mark class="uwv-hl" data-term="${term}">$1</mark>`);
+    });
+
+    if (html !== text) {
+      const span = document.createElement('span');
+      span.innerHTML = html;
+      textNode.parentNode.replaceChild(span, textNode);
     }
   });
 
-  // Add click handlers
-  document.querySelectorAll('.uwv-jargon-highlight').forEach(el => {
-    el.addEventListener('click', function(e) {
-      e.preventDefault();
-      const term = this.dataset.term;
-      const translation = UWV_JARGON[term];
-      
-      // Remove existing tooltips
-      document.querySelectorAll('.uwv-tooltip').forEach(t => t.remove());
-      
-      // Create new tooltip
-      const tooltip = createTooltip(term, translation);
-      document.body.appendChild(tooltip);
-      
-      const rect = this.getBoundingClientRect();
-      tooltip.style.left = rect.left + 'px';
-      tooltip.style.top = (rect.bottom + 10) + 'px';
-      
-      // Auto-hide after 5 seconds
-      setTimeout(() => tooltip.remove(), 5000);
-      
-      // Track usage
+  // Click handlers on highlights
+  document.querySelectorAll('.uwv-hl').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      showTooltip(el);
+
       chrome.runtime.sendMessage({
         type: 'JARGON_CLICKED',
-        term: term,
-        url: window.location.href
+        term: el.dataset.term,
+        url: location.href
       });
     });
   });
 }
 
-// Maak floating helper button
-function createHelperButton() {
-  const button = document.createElement('div');
-  button.className = 'uwv-helper-button';
-  button.innerHTML = '🔍 UWV Helper';
-  button.title = 'Klik voor uitleg van deze pagina';
-  
-  button.addEventListener('click', function() {
-    explainCurrentPage();
-  });
-  
-  document.body.appendChild(button);
-}
+// ── Tooltip ───────────────────────────────────────────
+let activeTooltip = null;
 
-// Verklaar hele pagina
-function explainCurrentPage() {
-  const pageContent = document.body.innerText;
-  const jargonFound = detectJargon(pageContent);
-  
-  if (jargonFound.length === 0) {
-    showPageExplanation('Deze pagina bevat geen complexe UWV-termen. 👍');
-    return;
-  }
-  
-  let explanation = `📋 <strong>Deze pagina uitgelegd:</strong><br><br>`;
-  
-  jargonFound.forEach(({term, translation}) => {
-    explanation += `<strong>"${term}"</strong> = ${translation.simple}<br>`;
-    explanation += `💡 <em>${translation.action}</em><br><br>`;
-  });
-  
-  explanation += `<div class="uwv-next-steps">
-    <strong>🎯 Wat zijn je volgende stappen?</strong><br>
-    1. Lees de pagina nogmaals met deze uitleg<br>
-    2. Klik op gemarkeerde woorden voor meer info<br>
-    3. Heb je nog vragen? Bel UWV: 0800 - 899 8787
-  </div>`;
-  
-  showPageExplanation(explanation);
-}
+function showTooltip(el) {
+  closeTooltip();
 
-// Toon pagina uitleg
-function showPageExplanation(content) {
-  // Remove existing explanation
-  document.querySelectorAll('.uwv-page-explanation').forEach(e => e.remove());
-  
-  const modal = document.createElement('div');
-  modal.className = 'uwv-page-explanation';
-  modal.innerHTML = `
-    <div class="uwv-modal-content">
-      <span class="uwv-close">&times;</span>
-      <div class="uwv-explanation-content">
-        ${content}
-      </div>
+  const term = el.dataset.term;
+  const info = UWV_JARGON[term];
+  if (!info) return;
+
+  const tip = document.createElement('div');
+  tip.className = 'uwv-tooltip-el';
+  tip.innerHTML = `
+    <div class="uwv-tip-header">
+      <span class="uwv-tip-term">${escHtml(term)}</span>
+      <button class="uwv-tip-close">✕</button>
+    </div>
+    <div class="uwv-tip-body">
+      <p class="uwv-tip-simple">${escHtml(info.simple)}</p>
+      <p class="uwv-tip-action">💡 ${escHtml(info.action)}</p>
+    </div>
+    <div class="uwv-tip-footer">
+      <button class="uwv-tip-ai-btn">✨ Vraag AI om meer uitleg</button>
     </div>
   `;
-  
-  document.body.appendChild(modal);
-  
-  // Close handler
-  modal.querySelector('.uwv-close').addEventListener('click', () => {
-    modal.remove();
-  });
-  
-  // Click outside to close
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      modal.remove();
+
+  document.body.appendChild(tip);
+  activeTooltip = tip;
+
+  // Position
+  const rect = el.getBoundingClientRect();
+  const tipRect = tip.getBoundingClientRect();
+  let top = rect.bottom + window.scrollY + 8;
+  let left = rect.left + window.scrollX;
+
+  // Keep within viewport
+  if (left + tipRect.width > window.innerWidth - 16) {
+    left = window.innerWidth - tipRect.width - 16;
+  }
+  if (left < 8) left = 8;
+
+  tip.style.top = top + 'px';
+  tip.style.left = left + 'px';
+
+  // Close button
+  tip.querySelector('.uwv-tip-close').addEventListener('click', closeTooltip);
+
+  // AI button
+  tip.querySelector('.uwv-tip-ai-btn').addEventListener('click', async () => {
+    const btn = tip.querySelector('.uwv-tip-ai-btn');
+    btn.textContent = '⏳ Even geduld…';
+    btn.disabled = true;
+
+    const { geminiApiKey, geminiModel } = await chrome.storage.local.get(['geminiApiKey', 'geminiModel']);
+
+    if (!geminiApiKey) {
+      showPanel(`Stel een Gemini API-sleutel in via de extensie-popup (⚙️ Instellingen).`);
+      closeTooltip();
+      return;
     }
+
+    const response = await chrome.runtime.sendMessage({
+      type: 'GEMINI_CHAT',
+      prompt: `Leg de term "${term}" uit in het UWV-context. Wat betekent dit voor een gewone burger? Wat moet diegene concreet doen?`,
+      pageContext: '',
+      apiKey: geminiApiKey,
+      model: geminiModel || 'gemini-2.0-flash'
+    });
+
+    closeTooltip();
+    showPanel(response.text || response.error, term);
   });
 }
 
-// Initialize when page loads
-function init() {
-  // Only run on UWV pages
-  if (!window.location.hostname.includes('uwv.nl')) {
+function closeTooltip() {
+  if (activeTooltip) {
+    activeTooltip.remove();
+    activeTooltip = null;
+  }
+}
+
+// Close tooltip on outside click
+document.addEventListener('click', e => {
+  if (activeTooltip && !activeTooltip.contains(e.target)) {
+    closeTooltip();
+  }
+});
+
+// ── AI Side Panel ─────────────────────────────────────
+let panelEl = null;
+
+function showPanel(text, title = '') {
+  closePanel();
+
+  panelEl = document.createElement('div');
+  panelEl.className = 'uwv-panel';
+  panelEl.innerHTML = `
+    <div class="uwv-panel-header">
+      <span>🏛️ UWV Helper AI${title ? ' — ' + escHtml(title) : ''}</span>
+      <button class="uwv-panel-close">✕</button>
+    </div>
+    <div class="uwv-panel-body">
+      <div class="uwv-panel-text">${formatText(text)}</div>
+    </div>
+    <div class="uwv-panel-footer">
+      <span>Gegenereerd door Google Gemini</span>
+    </div>
+  `;
+
+  document.body.appendChild(panelEl);
+
+  panelEl.querySelector('.uwv-panel-close').addEventListener('click', closePanel);
+
+  // Animate in
+  requestAnimationFrame(() => panelEl.classList.add('uwv-panel-open'));
+}
+
+function closePanel() {
+  if (panelEl) {
+    panelEl.classList.remove('uwv-panel-open');
+    setTimeout(() => { panelEl?.remove(); panelEl = null; }, 300);
+  }
+}
+
+// ── Floating button ───────────────────────────────────
+function createFab() {
+  const existing = document.getElementById('uwv-fab');
+  if (existing) return;
+
+  const fab = document.createElement('button');
+  fab.id = 'uwv-fab';
+  fab.className = 'uwv-fab';
+  fab.title = 'UWV Helper AI — leg pagina uit';
+  fab.innerHTML = `
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>AI Uitleg</span>
+  `;
+
+  document.body.appendChild(fab);
+
+  fab.addEventListener('click', async () => {
+    const { geminiApiKey, geminiModel } = await chrome.storage.local.get(['geminiApiKey', 'geminiModel']);
+
+    if (!geminiApiKey) {
+      showPanel('Stel eerst een Gemini API-sleutel in via de extensie-popup (klik op het UWV Helper icoon in de balk, dan ⚙️ Instellingen).');
+      return;
+    }
+
+    fab.classList.add('uwv-fab-loading');
+    fab.querySelector('span').textContent = 'Laden…';
+
+    const pageText = document.body.innerText.slice(0, 2500);
+
+    const response = await chrome.runtime.sendMessage({
+      type: 'GEMINI_CHAT',
+      prompt: `Leg deze UWV-pagina uit in maximaal 5 duidelijke zinnen. Wat is de kern van de boodschap? Wat moet de burger doen?`,
+      pageContext: pageText,
+      apiKey: geminiApiKey,
+      model: geminiModel || 'gemini-2.0-flash'
+    });
+
+    fab.classList.remove('uwv-fab-loading');
+    fab.querySelector('span').textContent = 'AI Uitleg';
+
+    showPanel(response.text || response.error, 'Samenvatting pagina');
+  });
+}
+
+// ── Message listener ──────────────────────────────────
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  switch (msg.type) {
+    case 'HIGHLIGHT_JARGON':
+      delete document.body.dataset.uwvHighlighted;
+      highlightJargon();
+      break;
+
+    case 'SHOW_AI_PANEL':
+      showPanel(msg.text);
+      break;
+
+    case 'EXPLAIN_SELECTION':
+      explainSelection(msg.text);
+      break;
+
+    case 'GET_JARGON_COUNT': {
+      const text = document.body.innerText.toLowerCase();
+      const count = Object.keys(UWV_JARGON).filter(t => text.includes(t)).length;
+      sendResponse({ count });
+      break;
+    }
+  }
+});
+
+async function explainSelection(selectedText) {
+  const { geminiApiKey, geminiModel } = await chrome.storage.local.get(['geminiApiKey', 'geminiModel']);
+
+  if (!geminiApiKey) {
+    showPanel('Stel eerst een API-sleutel in via de extensie-popup.');
     return;
   }
-  
-  console.log('🎯 Scanning UWV page for jargon...');
-  
-  // Wait for page to load completely
+
+  showPanel('⏳ Even geduld…');
+
+  const response = await chrome.runtime.sendMessage({
+    type: 'GEMINI_CHAT',
+    prompt: `Leg de volgende UWV-tekst uit in gewone taal: "${selectedText}"`,
+    pageContext: '',
+    apiKey: geminiApiKey,
+    model: geminiModel || 'gemini-2.0-flash'
+  });
+
+  closePanel();
+  showPanel(response.text || response.error, 'Geselecteerde tekst');
+}
+
+// ── Helpers ───────────────────────────────────────────
+function escHtml(str) {
+  return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function formatText(text) {
+  return escHtml(text)
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/\n/g, '<br>');
+}
+
+// ── Init ──────────────────────────────────────────────
+function init() {
+  if (!location.hostname.includes('uwv.nl')) return;
+
   setTimeout(() => {
     highlightJargon();
-    createHelperButton();
-    
-    // Initialize form helpers if forms are present
-    if (document.querySelector('form')) {
-      console.log('📋 Forms detected, initializing form helpers...');
-      initFormHelpers();
-    }
-    
-    // Track page view
+    createFab();
+
+    const text = document.body.innerText.toLowerCase();
+    const jargonCount = Object.keys(UWV_JARGON).filter(t => text.includes(t)).length;
+
     chrome.runtime.sendMessage({
       type: 'PAGE_SCANNED',
-      url: window.location.href,
-      jargonCount: Object.keys(UWV_JARGON).filter(term => 
-        document.body.innerText.toLowerCase().includes(term)
-      ).length,
-      hasForm: !!document.querySelector('form')
+      url: location.href,
+      jargonCount
     });
-  }, 1000);
+  }, 800);
 }
 
-// Form Helper Integration
-function initFormHelpers() {
-  // Enhanced form field help
-  enhanceFormFields();
-  addSmartSuggestions();
-  
-  // Update progress on field changes
-  document.addEventListener('input', () => {
-    setTimeout(addFormProgress, 100);
-  });
-  
-  // Initial progress check
-  addFormProgress();
-}
-
-// Formulier velden vertalingen
-const FORM_FIELD_HELP = {
-  // WW Aanvraag
-  'arbeidsverhouding': {
-    simple: 'Wat voor contract had je?',
-    help: 'Kies: Loondienst (gewoon contract), ZZP, of Freelance',
-    example: 'Bijvoorbeeld: Vast contract, tijdelijk contract, of eigen bedrijf'
-  },
-  'einddatum': {
-    simple: 'Wanneer stopte je contract?',
-    help: 'Datum van je laatste werkdag (niet opzegtermijn)',
-    example: '01-02-2026 (dag dat je voor het laatst werkte)'
-  },
-  'reden': {
-    simple: 'Waarom ben je werkloos geworden?',
-    help: 'Eerlijk zijn - dit bepaalt of je wachttijd krijgt',
-    example: 'Ontslag door werkgever = geen wachttijd, zelf weggaan = wel wachttijd'
-  },
-  'loon': {
-    simple: 'Hoeveel verdiende je brutto per maand?',
-    help: 'Bedrag voor belasting en premies, inclusief vakantiegeld',
-    example: '€3.500 per maand inclusief vakantiegeld'
-  },
-  'burgerservicenummer': {
-    simple: 'Je BSN nummer',
-    help: '9 cijfers op je paspoort, ID-kaart of rijbewijs',
-    example: '123456789 (geen streepjes of spaties)'
-  },
-  'iban': {
-    simple: 'Je bankrekening voor uitbetaling',
-    help: 'Nederlands bankrekeningnummer beginnend met NL',
-    example: 'NL12ABNA0123456789'
-  },
-  'telefoon': {
-    simple: 'Je mobiele nummer',
-    help: 'Nummer waar UWV je kan bereiken voor afspraken',
-    example: '06-12345678 (geen spaties of streepjes)'
-  },
-  'adres': {
-    simple: 'Waar wil je post ontvangen?',
-    help: 'Meestal je woonadres, tenzij je tijdelijk ergens anders bent',
-    example: 'Hoofdstraat 123, 1234AB Amsterdam'
-  }
-};
-
-// Enhanced form field detection and help
-function enhanceFormFields() {
-  console.log('🔍 Scanning for form fields...');
-  
-  const formElements = document.querySelectorAll('input, select, textarea');
-  
-  formElements.forEach(element => {
-    const fieldName = getFieldIdentifier(element);
-    
-    // Check if we have help for this field
-    Object.keys(FORM_FIELD_HELP).forEach(helpKey => {
-      if (fieldName.toLowerCase().includes(helpKey.toLowerCase())) {
-        addFieldHelper(element, FORM_FIELD_HELP[helpKey]);
-      }
-    });
-    
-    // Add validation helper
-    addValidationHelper(element);
-  });
-}
-
-// Get field identifier from various attributes
-function getFieldIdentifier(element) {
-  return element.name || 
-         element.id || 
-         element.getAttribute('data-field') ||
-         element.className.toLowerCase() ||
-         element.placeholder?.toLowerCase() ||
-         '';
-}
-
-// Add helper tooltip to form field
-function addFieldHelper(element, helpInfo) {
-  // Create help icon
-  const helpIcon = document.createElement('span');
-  helpIcon.className = 'uwv-field-help-icon';
-  helpIcon.innerHTML = '❓';
-  helpIcon.title = 'Klik voor uitleg';
-  
-  // Position help icon
-  element.style.position = 'relative';
-  if (element.parentNode) {
-    element.parentNode.style.position = 'relative';
-    element.parentNode.insertBefore(helpIcon, element.nextSibling);
-  }
-  
-  // Add click handler for detailed help
-  helpIcon.addEventListener('click', (e) => {
-    e.preventDefault();
-    showFieldHelp(element, helpInfo, helpIcon);
-  });
-  
-  // Add focus/blur handlers for hints
-  element.addEventListener('focus', () => {
-    showFieldHint(element, helpInfo.simple);
-  });
-  
-  element.addEventListener('blur', () => {
-    hideFieldHint(element);
-  });
-}
-
-// Show detailed field help
-function showFieldHelp(element, helpInfo, helpIcon) {
-  // Remove existing help
-  document.querySelectorAll('.uwv-field-help-popup').forEach(p => p.remove());
-  
-  const helpPopup = document.createElement('div');
-  helpPopup.className = 'uwv-field-help-popup';
-  helpPopup.innerHTML = `
-    <div class="uwv-field-help-content">
-      <h4>${helpInfo.simple}</h4>
-      <p><strong>💡 Uitleg:</strong> ${helpInfo.help}</p>
-      <p><strong>📝 Voorbeeld:</strong> ${helpInfo.example}</p>
-      <button class="uwv-help-close">Sluiten</button>
-    </div>
-  `;
-  
-  document.body.appendChild(helpPopup);
-  
-  // Position popup
-  const rect = helpIcon.getBoundingClientRect();
-  helpPopup.style.left = Math.max(10, rect.left - 200) + 'px';
-  helpPopup.style.top = (rect.bottom + 10) + 'px';
-  
-  // Close handler
-  helpPopup.querySelector('.uwv-help-close').addEventListener('click', () => {
-    helpPopup.remove();
-  });
-  
-  // Auto-close after 10 seconds
-  setTimeout(() => helpPopup.remove(), 10000);
-  
-  // Track usage
-  chrome.runtime.sendMessage({
-    type: 'FORM_HELP_USED',
-    field: getFieldIdentifier(element),
-    url: window.location.href
-  });
-}
-
-// Show subtle hint on focus
-function showFieldHint(element, hint) {
-  const existingHint = element.parentNode?.querySelector('.uwv-field-hint');
-  if (existingHint || !element.parentNode) return;
-  
-  const hintElement = document.createElement('div');
-  hintElement.className = 'uwv-field-hint';
-  hintElement.textContent = hint;
-  
-  element.parentNode.insertBefore(hintElement, element.nextSibling);
-}
-
-// Hide hint on blur  
-function hideFieldHint(element) {
-  const hint = element.parentNode?.querySelector('.uwv-field-hint');
-  if (hint) hint.remove();
-}
-
-// Add validation feedback
-function addValidationHelper(element) {
-  element.addEventListener('blur', () => {
-    validateField(element);
-  });
-}
-
-// Simple field validation
-function validateField(element) {
-  const value = element.value.trim();
-  const fieldName = getFieldIdentifier(element);
-  
-  if (element.required && !value) {
-    showValidationError(element, 'Dit veld is verplicht om in te vullen');
-  } else if (fieldName.includes('bsn') && value && value.replace(/\D/g, '').length !== 9) {
-    showValidationError(element, 'BSN moet 9 cijfers zijn');
-  } else if (fieldName.includes('iban') && value && !value.toUpperCase().startsWith('NL')) {
-    showValidationError(element, 'Nederlandse rekening begint met NL');
-  }
-}
-
-// Show validation error
-function showValidationError(element, message) {
-  // Remove existing error
-  const existing = element.parentNode?.querySelector('.uwv-field-error');
-  if (existing) existing.remove();
-  
-  const errorElement = document.createElement('div');
-  errorElement.className = 'uwv-field-error';
-  errorElement.textContent = message;
-  
-  element.classList.add('uwv-field-invalid');
-  if (element.parentNode) {
-    element.parentNode.insertBefore(errorElement, element.nextSibling);
-  }
-}
-
-// Form progress tracker
-function addFormProgress() {
-  const form = document.querySelector('form');
-  if (!form) return;
-  
-  const requiredFields = form.querySelectorAll('[required]');
-  const filledFields = Array.from(requiredFields).filter(field => field.value.trim());
-  
-  if (requiredFields.length > 0) {
-    const progress = Math.round((filledFields.length / requiredFields.length) * 100);
-    
-    // Update helper button with progress
-    const helperButton = document.querySelector('.uwv-helper-button');
-    if (helperButton) {
-      helperButton.innerHTML = `📋 Formulier ${progress}% compleet`;
-      
-      if (progress === 100) {
-        helperButton.style.background = 'linear-gradient(135deg, #00b894 0%, #00a085 100%)';
-        helperButton.innerHTML = '✅ Formulier compleet!';
-      }
-    }
-  }
-}
-
-// Smart suggestions
-function addSmartSuggestions() {
-  // Phone number suggestions
-  document.querySelectorAll('input[type="tel"], input[name*="telefoon"]').forEach(field => {
-    field.addEventListener('input', () => {
-      const value = field.value.replace(/\D/g, '');
-      if (value.length === 10 && !value.startsWith('06')) {
-        showFieldSuggestion(field, 'Nederlandse mobiele nummers beginnen meestal met 06');
-      }
-    });
-  });
-  
-  // Postcode suggestions
-  document.querySelectorAll('input[name*="postcode"]').forEach(field => {
-    field.addEventListener('input', () => {
-      const value = field.value.replace(/\s/g, '');
-      if (value.length === 6 && !/^\d{4}[A-Z]{2}$/i.test(value)) {
-        showFieldSuggestion(field, 'Nederlandse postcodes: 4 cijfers + 2 letters (1234AB)');
-      }
-    });
-  });
-}
-
-// Show field suggestion
-function showFieldSuggestion(field, suggestion) {
-  const existing = field.parentNode?.querySelector('.uwv-field-suggestion');
-  if (existing) existing.remove();
-  
-  const suggestionElement = document.createElement('div');
-  suggestionElement.className = 'uwv-field-suggestion';
-  suggestionElement.innerHTML = `💡 ${suggestion}`;
-  
-  if (field.parentNode) {
-    field.parentNode.insertBefore(suggestionElement, field.nextSibling);
-  }
-  
-  setTimeout(() => suggestionElement.remove(), 5000);
-}
-
-// Run when DOM is ready
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
